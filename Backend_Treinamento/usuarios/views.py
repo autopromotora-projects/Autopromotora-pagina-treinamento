@@ -8,11 +8,11 @@ from .serializers import PartnersSerializer, UserSerializer
 
 
 class UserRegistrationView(APIView):
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAdminUser]
 
     def post(self, request):
         """
-        Endpoint para registro de um novo usuário e parceiro associado.
+        Endpoint para registro de um novo usuário e parceiro associado. Restrito a staff.
 
         Requisição (POST):
         {
