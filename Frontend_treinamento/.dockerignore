@@ -1,0 +1,30 @@
+# Node modules não precisam ser copiados, pois o npm install será executado no container
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Pastas de build ou produção local
+dist
+build
+
+# Configurações de editor e sistema
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+
+# Git
+.git
+.gitignore
+
+# Arquivos de ambiente local
+.env.local
+.env.*.local
+
+# Outros arquivos que não precisam no container
+*.md

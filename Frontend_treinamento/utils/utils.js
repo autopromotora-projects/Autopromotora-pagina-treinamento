@@ -1,0 +1,21 @@
+export const BANK_LABELS = {
+	prata: "Prata Digital",
+	di: "DI+",
+	vctex: "VCTEX",
+	hub_credito: "Hub Crédito",
+	corbee: "Sistema de Comissionamento",
+	ph_tech: "PH Tech",
+	grandino: "Grandino",
+	lotus: "Lotus",
+	v8: "V8",
+	icred: "ICred",
+	novo_saque: "Novo Saque",
+	dsv: "DSV",
+	qualibank: "Qualibank",
+	presencabank: "Presença Bank",
+	unno: "Unno",
+	crefaz: "Crefaz",
+	c6: "C6 Bank",
+	top: "Top Mais Top",
+	bmg: "BMG"
+}

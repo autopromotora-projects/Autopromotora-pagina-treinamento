@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    command: uvicorn server.asgi:application --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+    ports:
+      - "8000:8000"
