@@ -4,8 +4,8 @@ Plataforma web que reúne vídeos de treinamento e roteiros (PDF/DOC/DOCX), orga
 
 | Parte | Pasta | Tecnologias |
 | --- | --- | --- |
-| API | [`Backend_Treinamento/`](Backend_Treinamento) | Python 3.12, Django 5.2, Django REST Framework, PostgreSQL |
-| Interface | [`Frontend_treinamento/`](Frontend_treinamento) | Next.js 16, React 19, Tailwind CSS 4 |
+| API | [`backend/`](backend) | Python 3.12, Django 5.2, Django REST Framework, PostgreSQL |
+| Interface | [`frontend/`](frontend) | Next.js 16, React 19, Tailwind CSS 4 |
 
 ## Como rodar
 
@@ -13,7 +13,7 @@ Pré-requisitos: Docker com Compose, Node.js 20.9+ e um PostgreSQL acessível (o
 
 ### 1. Backend
 
-Crie `Backend_Treinamento/.env` **antes** do build, pois a imagem precisa dele para coletar os arquivos estáticos:
+Crie `backend/.env` **antes** do build, pois a imagem precisa dele para coletar os arquivos estáticos:
 
 ```env
 DJANGO_SECRET_KEY=troque-por-uma-chave-secreta
@@ -33,7 +33,7 @@ DB_PORT=5432
 Todas são necessárias, exceto `DJANGO_DEBUG` (padrão `False`) e `DJANGO_ALLOWED_HOSTS` (padrão `*`). Não versione esse arquivo.
 
 ```bash
-cd Backend_Treinamento
+cd backend
 docker compose up -d --build
 docker compose exec web python manage.py migrate
 ```
@@ -46,7 +46,7 @@ A API fica em <http://localhost:8000/api/> e o Django Admin em <http://localhost
 Requer Python 3.12, `gcc` e `libpq-dev`, além do mesmo `.env`.
 
 ```bash
-cd Backend_Treinamento
+cd backend
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -80,7 +80,7 @@ Partners.objects.create(user=u, name="Seu nome", cpf=u.username, email=u.email, 
 Em outro terminal, a partir da raiz:
 
 ```bash
-cd Frontend_treinamento
+cd frontend
 echo 'NEXT_PUBLIC_API_URL=http://localhost:8000/api' > .env.local
 npm install
 npm run dev
@@ -120,7 +120,7 @@ As listagens aceitam o filtro `?bank=<banco>`. O que a interface chama de "rotei
 
 ## Adicionar um banco
 
-Inclua o identificador e o nome em `BANK_LABELS`, em [`utils/utils.js`](Frontend_treinamento/utils/utils.js), e a imagem `<identificador>.png` em `Frontend_treinamento/public/`, usada quando o vídeo não tem miniatura.
+Inclua o identificador e o nome em `BANK_LABELS`, em [`utils/utils.js`](frontend/utils/utils.js), e a imagem `<identificador>.png` em `frontend/public/`, usada quando o vídeo não tem miniatura.
 
 O banco aparece no menu assim que tiver um vídeo ou roteiro.
 
